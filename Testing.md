@@ -38,4 +38,4 @@ After the profile is installed, quit and reopen DDM Update Companion. The simula
 
 Use MDM reporting to confirm actual installation. Keep a record of the MDM product, policy type, device platform, expected deadline, and observed result so your team knows which deployment combinations it has validated.
 
-Do not edit or change permissions on macOS's DDM state file to force a test. Follow [Troubleshooting](Troubleshooting.md) if the app does not detect your policy.
+Do not edit or change permissions on macOS's DDM state file to force a test. Follow [Troubleshooting](../wiki/Troubleshooting.md) if the app does not detect your policy.

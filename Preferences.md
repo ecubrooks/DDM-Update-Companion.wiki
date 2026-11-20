@@ -23,7 +23,7 @@ Use an absolute path to a readable image up to 5 MB. Leave empty for the default
 - **Save** validates editable fields before writing and refreshes the reminder.
 - **Reload** discards unsaved edits and loads effective preferences.
 - **Save & Preview** saves first and shows a labeled sample. Sample buttons close the preview; they do not open Software Update.
-- **Copy Settings** saves first and copies an XML preferences dictionary. It includes effective managed values for the 16 GUI fields but excludes runtime state and the nine profile-only settings. See the [configuration reference](../../Configuration/README.md).
+- **Copy Settings** saves first and copies an XML preferences dictionary. It includes effective managed values for the 16 GUI fields but excludes runtime state and the nine profile-only settings. See the [configuration reference](https://github.com/ecubrooks/DDM-Update-Companion/blob/main/Configuration/README.md).
 
 Managed controls have a lock label and are disabled. Save never writes forced keys. Profile changes are checked on the refresh cycle. Removing a profile can reveal a previously saved local value.
 

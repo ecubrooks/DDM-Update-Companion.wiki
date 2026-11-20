@@ -8,9 +8,9 @@ Install the app separately. Then choose **one** method below for each group of s
 
 | Method | What you need | Result |
 | --- | --- | --- |
-| Configure in Jamf Pro | [JSON schema](../../Configuration/com.ecubrooks.DDMUpdateCompanion.json) | A form containing all 21 production settings and four Display-Only Mode settings |
+| Configure in Jamf Pro | [JSON schema](https://github.com/ecubrooks/DDM-Update-Companion/blob/main/Configuration/com.ecubrooks.DDMUpdateCompanion.json) | A form containing all 21 production settings and four Display-Only Mode settings |
 | Configure in the app | Preferences → Copy Settings | XML plist containing the 16 GUI settings, ready for a custom preferences payload |
-| Start with a complete profile | [Example mobileconfig](../../Configuration/DDMUpdateCompanion.example.mobileconfig) | An editable profile containing all 25 settings |
+| Start with a complete profile | [Example mobileconfig](https://github.com/ecubrooks/DDM-Update-Companion/blob/main/Configuration/DDMUpdateCompanion.example.mobileconfig) | An editable profile containing all 25 settings |
 
 The JSON is a form schema, not a configuration profile. A preferences plist is also not a complete `.mobileconfig`; renaming its extension does not convert it.
 
@@ -47,9 +47,9 @@ Copy Settings does not include the four `DisplayOnly…` keys, `HidePreferences`
 
 ## Option C: Customize the example profile
 
-Download the raw [example mobileconfig](../../Configuration/DDMUpdateCompanion.example.mobileconfig). Edit the app settings inside its settings payload, remove unwanted keys, and replace or remove the example support URL and logo path. Assign unique profile/payload UUIDs and your own organization/display metadata. Upload through your MDM's supported custom-profile workflow.
+Download the raw [example mobileconfig](https://github.com/ecubrooks/DDM-Update-Companion/blob/main/Configuration/DDMUpdateCompanion.example.mobileconfig). Edit the app settings inside its settings payload, remove unwanted keys, and replace or remove the example support URL and logo path. Assign unique profile/payload UUIDs and your own organization/display metadata. Upload through your MDM's supported custom-profile workflow.
 
-Use the [settings reference](../../Configuration/README.md) for types, defaults, and ranges. Preserve booleans and integers as those plist types, not strings. Never replace the app's preference domain with your organization's domain.
+Use the [settings reference](https://github.com/ecubrooks/DDM-Update-Companion/blob/main/Configuration/README.md) for types, defaults, and ranges. Preserve booleans and integers as those plist types, not strings. Never replace the app's preference domain with your organization's domain.
 
 ## Verify on a pilot Mac
 
