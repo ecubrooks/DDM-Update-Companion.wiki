@@ -8,7 +8,9 @@
 
 **Begin reminders** accepts 0–365 days. Zero starts as soon as an update is detected. Otherwise automatic presentation starts that many days before the deadline; the menu bar can show the update earlier.
 
-**Remind later** accepts 1–1440 minutes for deadlines more than 24 hours away. Within 24 hours the interval is 60 minutes; within eight hours it is 15 minutes. Deferrals survive relaunch, are tied to the target version/build/deadline, and cannot extend past the deadline. Remind Later disappears when the deadline is reached.
+**Window position** controls where reminder and preview windows appear: Upper Right (the default), Upper Left, or Center. Corner positions use the display's visible work area and leave space from the screen edge.
+
+**Standard reminder interval** accepts 1–1440 minutes for deadlines more than 24 hours away. Within 24 hours the interval is 60 minutes; within eight hours it is 15 minutes. The Remind Later action uses this schedule. Deferrals survive relaunch, are tied to the target version/build/deadline, and cannot extend past the deadline. Remind Later disappears when the deadline is reached.
 
 **Hide the Remind Later button** removes that action once the combined days-and-hours threshold is reached. For example, 1 day plus 6 hours hides it during the final 30 hours. Setting both values to 0 hides it for the entire reminder. The option defaults to off and does not change popup timing or the enforced update deadline. Managed controls are locked like other profile-backed preferences.
 
@@ -22,8 +24,8 @@ Use an absolute path to a readable image up to 5 MB. Leave empty for the default
 
 - **Save** validates editable fields before writing and refreshes the reminder.
 - **Reload** discards unsaved edits and loads effective preferences.
-- **Save & Preview** saves first and shows a labeled sample. Sample buttons close the preview; they do not open Software Update.
-- **Copy Settings** saves first and copies an XML preferences dictionary. It includes effective managed values for the 16 GUI fields but excludes runtime state and the nine profile-only settings. See the [configuration reference](https://github.com/ecubrooks/DDM-Update-Companion/blob/main/Configuration/README.md).
+- **Preview Window** saves first and opens a sample in the selected Window position. Sample buttons close the preview; they do not open Software Update.
+- **Copy Settings** saves first and copies an XML preferences dictionary. It includes effective managed values for the 17 GUI fields but excludes runtime state and the nine profile-only settings. See the [configuration reference](https://github.com/ecubrooks/DDM-Update-Companion/blob/main/Configuration/README.md).
 
 Managed controls have a lock label and are disabled. Save never writes forced keys. Profile changes are checked on the refresh cycle. Removing a profile can reveal a previously saved local value.
 
