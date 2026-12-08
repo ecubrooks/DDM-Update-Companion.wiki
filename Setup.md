@@ -18,7 +18,7 @@
 
 **App login item:** Enable `LaunchAtLogin` through the settings profile or Preferences. The app must run once per user to register. Check Preferences for registration status and approve it in System Settings if required. The app preference alone does not approve a managed login item.
 
-**Managed LaunchAgent:** Alternatively deploy the supplied [LaunchAgent example](../../Configuration/com.ecubrooks.DDMUpdateCompanion.agent.plist) to `/Library/LaunchAgents` with root ownership and mode `0644`. It expects the app in `/Applications`, starts in the user's desktop session at login, and does not continuously restart the app after Quit. Your deployment tooling must handle starting it for an already logged-in user if needed.
+**Managed LaunchAgent:** Alternatively deploy the supplied [LaunchAgent example](https://github.com/ecubrooks/DDM-Update-Companion/blob/main/Configuration/com.ecubrooks.DDMUpdateCompanion.agent.plist) to `/Library/LaunchAgents` with root ownership and mode `0644`. It expects the app in `/Applications`, starts in the user's desktop session at login, and does not continuously restart the app after Quit. Your deployment tooling must handle starting it for an already logged-in user if needed.
 
 Use one startup method, not both. A settings profile does not install or initially launch the app.
 
@@ -27,7 +27,7 @@ Use one startup method, not both. A settings profile does not install or initial
 Choose Preferences from the menu bar, or reopen the app if its icon is hidden. You can also run:
 
 ```sh
-open -a /Applications/DDM\ Update\ Companion.app
+open "/Applications/DDM Update Companion.app"
 ```
 
 The app does not show a normal Dock icon. Hiding the Preferences menu is not an access restriction.

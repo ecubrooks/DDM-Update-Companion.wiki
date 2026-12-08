@@ -8,9 +8,9 @@ Install the app separately. Then choose **one** method below for each group of s
 
 | Method | What you need | Result |
 | --- | --- | --- |
-| Configure in Jamf Pro | [JSON schema](https://github.com/ecubrooks/DDM-Update-Companion/blob/main/Configuration/com.ecubrooks.DDMUpdateCompanion.json) | A form containing all 21 production settings and four Display-Only Mode settings |
-| Configure in the app | Preferences → Copy Settings | XML plist containing the 16 GUI settings, ready for a custom preferences payload |
-| Start with a complete profile | [Example mobileconfig](https://github.com/ecubrooks/DDM-Update-Companion/blob/main/Configuration/DDMUpdateCompanion.example.mobileconfig) | An editable profile containing all 25 settings |
+| Configure in Jamf Pro | [JSON schema](https://github.com/ecubrooks/DDM-Update-Companion/blob/main/Configuration/com.ecubrooks.DDMUpdateCompanion.json) | A form containing all 22 production settings and four Display-Only Mode settings |
+| Configure in the app | Preferences → Copy Settings | XML plist containing the 17 GUI settings, ready for a custom preferences payload |
+| Start with a complete profile | [Example mobileconfig](https://github.com/ecubrooks/DDM-Update-Companion/blob/main/Configuration/DDMUpdateCompanion.example.mobileconfig) | An editable profile containing all 26 settings |
 
 The JSON is a form schema, not a configuration profile. A preferences plist is also not a complete `.mobileconfig`; renaming its extension does not convert it.
 
@@ -78,7 +78,7 @@ Changing a GUI value on the administrator's Mac does not update the fleet profil
 
 Managed values take priority. Their Preferences controls are locked and Save cannot override them. Changes are checked approximately every 60 seconds. Removing a profile can reveal a previously saved local value.
 
-Copy Settings exports the 16 GUI fields as a plist dictionary, not a complete configuration profile. Add the nine profile-only keys through your profile: the four `DisplayOnly…` keys, `HidePreferences`, `AllowQuit`, `StatusDotEnabled`, `StatusDotLeadDays`, and `StatusDotFlashHours`.
+Copy Settings exports the 17 GUI fields as a plist dictionary, not a complete configuration profile. Add the nine profile-only keys through your profile: the four `DisplayOnly…` keys, `HidePreferences`, `AllowQuit`, `StatusDotEnabled`, `StatusDotLeadDays`, and `StatusDotFlashHours`.
 
 Do not manage `com.ecubrooks.DDMUpdateCompanion.state`; it stores user deferrals and the temporary pause after opening Software Update.
 

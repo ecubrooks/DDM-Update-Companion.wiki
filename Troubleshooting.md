@@ -2,7 +2,11 @@
 
 ## Nothing appears
 
-Open the app again or launch with --preferences. HideIconWhenInactive defaults to true. Check status and choose Refresh Now.
+Open the app again or launch it with `--preferences`. `HideIconWhenInactive` defaults to true. Check status and choose Refresh Now. For example:
+
+```sh
+open -a "DDM Update Companion" --args --preferences
+```
 
 A settings profile alone does not schedule an OS update. Confirm a software update enforcement declaration has reached the Mac and targets a version/build newer than the installed one. The app does not show optional catalog updates.
 
@@ -12,7 +16,7 @@ The lock label means the key is forced by management. Change or remove the relev
 
 ## Preferences seem ignored
 
-Save the form; profile changes can take up to the next 60-second refresh. Use Reload for form fields and Refresh Now for DDM. Remove a --support-url launch override when testing local support changes. Forced keys always take precedence.
+Save the form; profile changes can take up to the next 60-second refresh. Use Reload for form fields and Refresh Now for DDM. Remove a `--support-url` launch override when testing local support changes. Forced keys always take precedence.
 
 ## Logo or support link missing
 
@@ -20,10 +24,10 @@ Use an absolute readable image path, maximum 5 MB. Deploy the image separately. 
 
 ## DDM read error
 
-Preferences displays the error and last successful DDM read time. The countdown keeps using the last known deadline while current profile rules still apply. A missing file has a three-consecutive-check grace period before clearing an existing reminder; parsing/permission errors do not count as missing checks. Check that the system file is readable in the logged-in session, and verify macOS compatibility. The app logs read failures using subsystem com.ecubrooks.DDMUpdateCompanion and category DDM:
+Preferences displays the error and last successful DDM read time. The countdown keeps using the last known deadline while current profile rules still apply. A missing file has a three-consecutive-check grace period before clearing an existing reminder; parsing/permission errors do not count as missing checks. Check that the system file is readable in the logged-in session, and verify macOS compatibility. The app logs read failures using subsystem `com.ecubrooks.DDMUpdateCompanion` and category `ddm`:
 
 ```sh
-log show --last 15m --predicate 'subsystem == "com.ecubrooks.DDMUpdateCompanion" AND category == "DDM"'
+log show --last 15m --predicate 'subsystem == "com.ecubrooks.DDMUpdateCompanion" AND category == "ddm"'
 ```
 
 Do not change permissions or modify the system file as a routine workaround. If the issue persists, report it with sanitized diagnostics.
