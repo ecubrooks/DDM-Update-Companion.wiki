@@ -26,7 +26,10 @@ After the profile is installed, quit and reopen DDM Update Companion. The simula
 | Apply the app profile | Intended controls are locked and settings apply; unmanaged controls remain editable. |
 | Branding | Logo is readable and the support link opens the intended HTTPS destination. |
 | Display-Only Mode | The packaged Release app shows the selected simulated scenario, and both the status and reminder clearly say Display Only. Disable it and restart before live DDM testing. |
-| Start at login | App appears after logout/login with your chosen startup method. |
+| Service Management approval | With `LaunchAtLogin = true` and `LaunchAtLoginMode = serviceManagement`, Preferences reports Enabled via Service Management after the approval profile is installed and registration completes. |
+| First-user bootstrap | When the app is installed with no eligible user logged in, the login-triggered bootstrap opens it once in the user's desktop session and registration completes. |
+| Start at login | App appears once after logout/login with the chosen startup method and remains an accessory app without a Dock icon. |
+| Startup conflict | Enabling both Service Management and the supported LaunchAgent produces the configuration-conflict status; remove one mechanism before deployment. |
 | Send a DDM enforcement policy | Preferences shows the same target and deadline as the effective MDM policy after local state arrives. |
 | Change the deadline | The countdown changes on a later refresh; the old deferral does not suppress the new target. |
 | Remind Later | Popup pauses without changing the enforcement deadline. |

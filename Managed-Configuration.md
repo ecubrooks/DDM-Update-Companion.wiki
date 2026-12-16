@@ -8,9 +8,9 @@ Install the app separately. Then choose **one** method below for each group of s
 
 | Method | What you need | Result |
 | --- | --- | --- |
-| Configure in Jamf Pro | [JSON schema](https://github.com/ecubrooks/DDM-Update-Companion/blob/main/Configuration/com.ecubrooks.DDMUpdateCompanion.json) | A form containing all 22 production settings and four Display-Only Mode settings |
+| Configure in Jamf Pro | [JSON schema](https://github.com/ecubrooks/DDM-Update-Companion/blob/main/Configuration/com.ecubrooks.DDMUpdateCompanion.json) | A form containing all 23 production settings and four Display-Only Mode settings |
 | Configure in the app | Preferences → Copy Settings | XML plist containing the 17 GUI settings, ready for a custom preferences payload |
-| Start with a complete profile | [Example mobileconfig](https://github.com/ecubrooks/DDM-Update-Companion/blob/main/Configuration/DDMUpdateCompanion.example.mobileconfig) | An editable profile containing all 26 settings |
+| Start with a complete profile | [Example mobileconfig](https://github.com/ecubrooks/DDM-Update-Companion/blob/main/Configuration/DDMUpdateCompanion.example.mobileconfig) | An editable profile containing all 27 settings |
 
 The JSON is a form schema, not a configuration profile. A preferences plist is also not a complete `.mobileconfig`; renaming its extension does not convert it.
 
@@ -56,7 +56,7 @@ Use the [settings reference](https://github.com/ecubrooks/DDM-Update-Companion/b
 1. Confirm the app and profile are installed and any custom image exists at the configured path on that Mac.
 2. Open Preferences and use Reload after the profile arrives. Managed GUI controls should be locked and show the intended values. Allow approximately 60 seconds for automatic refresh.
 3. Check profile-only menu controls by opening the menu and, for the status dot, testing with a pending DDM update.
-4. Choose one startup method: `LaunchAtLogin` or the supplied LaunchAgent. A profile does not initially launch the app; run it once per user for app login-item registration.
+4. Choose one startup method. For the recommended path, manage `LaunchAtLogin = true` and `LaunchAtLoginMode = serviceManagement`, deploy the separate Service Management: Managed Login Items approval profile, and perform the first-user launch described in [Setup](Setup.md). Do not deploy a LaunchAgent alongside the built-in login item.
 5. Separately send a DDM update enforcement policy through your MDM and confirm the displayed target/deadline. No pending target means no real reminder, even when the app settings profile is installed.
 6. Complete the [pilot checklist](Testing.md) before widening scope.
 
@@ -70,7 +70,7 @@ Changing a GUI value on the administrator's Mac does not update the fleet profil
 | Branding and help | `CustomLogoPath`, `SupportURL` |
 | Menu visibility and quitting | `HideIconWhenInactive`, `HidePreferences`, `AllowQuit` |
 | Status dot | `StatusDotEnabled`, `StatusDotLeadDays`, `StatusDotFlashHours` |
-| Startup | `LaunchAtLogin` |
+| Startup | `LaunchAtLogin`, `LaunchAtLoginMode` |
 | Quiet hours | `QuietHoursEnabled`, `QuietHoursStartHour`, `QuietHoursEndHour`, `QuietHoursUrgentOverride` |
 | Display-only simulation | `DisplayOnlyModeEnabled`, `DisplayOnlyRequiredVersion`, `DisplayOnlyScenario`, `DisplayOnlyDeadline` |
 
@@ -78,7 +78,7 @@ Changing a GUI value on the administrator's Mac does not update the fleet profil
 
 Managed values take priority. Their Preferences controls are locked and Save cannot override them. Changes are checked approximately every 60 seconds. Removing a profile can reveal a previously saved local value.
 
-Copy Settings exports the 17 GUI fields as a plist dictionary, not a complete configuration profile. Add the nine profile-only keys through your profile: the four `DisplayOnly…` keys, `HidePreferences`, `AllowQuit`, `StatusDotEnabled`, `StatusDotLeadDays`, and `StatusDotFlashHours`.
+Copy Settings exports the 17 GUI fields as a plist dictionary, not a complete configuration profile. Add the ten profile-only keys through your profile: the four `DisplayOnly…` keys, `HidePreferences`, `AllowQuit`, `StatusDotEnabled`, `StatusDotLeadDays`, `StatusDotFlashHours`, and `LaunchAtLoginMode`.
 
 Do not manage `com.ecubrooks.DDMUpdateCompanion.state`; it stores user deferrals and the temporary pause after opening Software Update.
 

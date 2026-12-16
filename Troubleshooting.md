@@ -38,4 +38,20 @@ Opening Software Update does not start installation automatically. The ten-minut
 
 ## App does not start at login
 
-Enable Launch at login in Preferences and Save, or manage `LaunchAtLogin`. Run the installed app once in each user session so it can register. Check the registration status in Preferences and approve it in System Settings if requested. Alternatively, deploy the optional LaunchAgent through your management system. Use one startup method, not both; the app does not install the LaunchAgent itself.
+For the recommended Service Management deployment, verify all of the following:
+
+1. The app is installed at `/Applications/DDM Update Companion.app` and is signed with the expected Team ID.
+2. `LaunchAtLogin = true` and `LaunchAtLoginMode = serviceManagement` are effective in the app's managed preference domain.
+3. A `com.apple.servicemanagement` Managed Login Items device profile matches bundle identifier `com.ecubrooks.DDMUpdateCompanion` and the signing Team ID.
+4. The app has run once in the affected user's GUI session. If installation occurred with no user logged in, run the repository's bootstrap script from a login-triggered policy.
+
+Check Preferences for **Enabled via Service Management** or the temporary **Waiting for user approval** state. Useful diagnostics include:
+
+```sh
+sfltool dumpbtm
+codesign -dv --verbose=4 "/Applications/DDM Update Companion.app"
+log show --last 15m --predicate 'subsystem == "com.ecubrooks.DDMUpdateCompanion" AND category == "loginItem"'
+log show --last 15m --predicate 'subsystem == "com.apple.backgroundtaskmanagement" AND category == "mcx"'
+```
+
+Do not install or run the external LaunchAgent when using Service Management. If Preferences reports a configuration conflict, remove one startup mechanism so the app launches only once.

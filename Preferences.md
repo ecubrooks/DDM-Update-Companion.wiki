@@ -25,7 +25,7 @@ Use an absolute path to a readable image up to 5 MB. Leave empty for the default
 - **Save** validates editable fields before writing and refreshes the reminder.
 - **Reload** discards unsaved edits and loads effective preferences.
 - **Preview Window** saves first and opens a sample in the selected Window position. Sample buttons close the preview; they do not open Software Update.
-- **Copy Settings** saves first and copies an XML preferences dictionary. It includes effective managed values for the 17 GUI fields but excludes runtime state and the nine profile-only settings. See the [configuration reference](https://github.com/ecubrooks/DDM-Update-Companion/blob/main/Configuration/README.md).
+- **Copy Settings** saves first and copies an XML preferences dictionary. It includes effective managed values for the 17 GUI fields but excludes runtime state and the ten profile-only settings. See the [configuration reference](https://github.com/ecubrooks/DDM-Update-Companion/blob/main/Configuration/README.md).
 
 Managed controls have a lock label and are disabled. Save never writes forced keys. Profile changes are checked on the refresh cycle. Removing a profile can reveal a previously saved local value.
 
@@ -39,7 +39,9 @@ Quiet hours pause automatic popups between the configured local hours (22:00–0
 
 **Reset Deferral** clears the saved deferral and the ten-minute Software Update pause, then refreshes and applies the current popup and quiet-hour rules. Status shows why a reminder is paused and its deferred-until time.
 
-**Launch at login** registers the installed app as a macOS login item after Save. Preferences shows registration status and provides access to Login Items when approval is needed. Use either this option or the deployment LaunchAgent.
+**Launch at login** registers the installed app through macOS Service Management after Save when `LaunchAtLoginMode` is `serviceManagement`. Preferences reports **Enabled via Service Management** or **Waiting for user approval** as appropriate. A managed deployment should also install the Service Management approval profile and launch the app once in each user's desktop session so registration can occur.
+
+Administrators using a separately managed LaunchAgent must set `LaunchAtLogin = false` and `LaunchAtLoginMode = externalLaunchAgent`. Preferences reports **Managed by the organization** when it detects the supported external job. Do not combine startup mechanisms; if both remain enabled, Preferences reports **Configuration conflict — both Service Management and LaunchAgent are enabled**. See [Setup](Setup.md) for deployment details.
 
 ## Menu bar controls
 
